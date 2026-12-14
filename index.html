@@ -86,17 +86,28 @@ textarea.answer{min-height:155px}
       <button class="btn secondary" onclick="skipQuestion()">Skip</button>
       <button class="btn" id="nextBtn" onclick="saveNext()">Save & continue</button>
     </div>
-    <div class="notice">Your answers stay in this browser during this session. This page does not send them to Divakar or any server. At the end, you can download your responses and choose whether to share them.</div>
+    <div class="notice">Your answers remain in this browser until you finish. They are sent to the project owner only if you choose to submit them and give consent on the final screen.</div>
   </section>
 
   <section id="finish" class="panel hidden center">
     <div class="step">Conversation complete</div><h2>Thank you for sharing a piece of your perspective.</h2>
     <p>Your answers don't represent everyone who shares your gender or age. They're yours — and that's what makes them valuable. Thank you for trusting this little project with your thoughts.</p>
-    <div class="actions"><button class="btn" onclick="downloadAnswers()">Download my answers</button><button class="btn secondary" onclick="restart()">Close / start again</button></div>
-    <p class="notice">If you choose to share your downloaded file with Divakar, only share what you are comfortable sharing. You may remove any answer first by editing the downloaded file or simply choose not to send it.</p>
+    <div style="text-align:left;background:#0b1018;border:1px solid #463728;border-radius:14px;padding:18px;margin:22px 0">
+      <label style="display:flex;gap:12px;align-items:flex-start;color:#eee;line-height:1.6;font-size:14px">
+        <input id="shareConsent" type="checkbox" style="width:20px;min-width:20px;margin-top:3px">
+        <span><strong>I agree to submit my answers.</strong><br>I understand that my name or nickname, selected perspective and answers will be sent to the project owner, Divakar, and stored in a private Google Sheet for this project. Participation is voluntary. I have avoided including sensitive personal details or identifying information about other people. I can leave this unchecked and only download my answers.</span>
+      </label>
+      <p id="submitStatus" class="hint" aria-live="polite" style="margin-bottom:0">Your answers are not sent unless you tick this box and press Submit my answers.</p>
+    </div>
+    <div class="actions"><button class="btn" id="submitBtn" onclick="submitAnswers()">Submit my answers</button><button class="btn secondary" onclick="downloadAnswers()">Download my answers</button><button class="btn secondary" onclick="restart()">Close / start again</button></div>
+    <p class="notice">Only submit answers you are comfortable sharing. You can skip questions and leave the consent box unchecked.</p>
   </section>
   <div class="footer" data-emoji="✦">BETWEEN THE LINES · LISTEN BEFORE YOU ASSUME</div>
 </div>
+<iframe name="responseFrame" id="responseFrame" title="Submission response" style="display:none"></iframe>
+<form id="responseForm" method="POST" target="responseFrame" action="https://script.google.com/macros/s/AKfycby2paavGDjdqatpryPWzSJ_2YppFkgxJJU0NKFAnAEOpx3zCDA7I1_Zm_sBaptLdA6f/exec" style="display:none">
+  <input type="hidden" name="payload" id="responsePayload">
+</form>
 <script>
 const intros=[
 {title:"Why this exists",text:"Hey. I'm Divakar — a writer and filmmaker. I make up characters, build stories and try to understand why people do what they do. But imagination has limits. I don't want to write people using stereotypes or assumptions. I want to listen to real perspectives, including ones that challenge my own."},
@@ -190,8 +201,10 @@ function beginIntro(){name=document.getElementById('name').value.trim();if(!name
 function renderIntro(){let m=intros[introIndex];document.getElementById('introStep').textContent='02 / Note '+(introIndex+1)+' of '+intros.length;document.getElementById('introTitle').textContent=m.title;document.getElementById('introText').textContent=m.text;}
 function nextIntro(){introIndex++;if(introIndex<intros.length){renderIntro();}else{questions=[...common];if(who==='Male')questions.splice(27,0,...maleSpecific);else if(who==='Female')questions.splice(27,0,...femaleSpecific);else questions.splice(27,0,["Your perspective","What do you wish people understood about the expectations placed on people of your identity, and how those expectations shape your relationships?"]);index=0;answers=[];document.getElementById('qName').textContent=name;document.getElementById('qType').textContent=who+' perspective';document.getElementById('qAvatar').textContent=name.charAt(0).toUpperCase();show('questions');renderQuestion();}}
 function renderQuestion(){let q=questions[index];document.getElementById('category').textContent=q[0];document.getElementById('counter').textContent=String(index+1).padStart(2,'0')+' / '+questions.length;document.getElementById('question').textContent=q[1];document.getElementById('answer').value=answers[index]?.answer||'';document.getElementById('bar').style.width=((index)/questions.length*100)+'%';document.getElementById('nextBtn').textContent=index===questions.length-1?'Finish conversation':'Save & continue';}
-function saveNext(){answers[index]={category:questions[index][0],question:questions[index][1],answer:document.getElementById('answer').value.trim()};if(index<questions.length-1){index++;renderQuestion();}else{show('finish');}}
+function saveNext(){const answer=document.getElementById('answer').value.trim();if(!answer){alert('Please write an answer or choose Skip to continue.');document.getElementById('answer').focus();return;}answers[index]={category:questions[index][0],question:questions[index][1],answer:answer};if(index<questions.length-1){index++;renderQuestion();}else{show('finish');}}
 function skipQuestion(){answers[index]={category:questions[index][0],question:questions[index][1],answer:''};if(index<questions.length-1){index++;renderQuestion();}else{show('finish');}}
+function submitAnswers(){const consent=document.getElementById('shareConsent');const status=document.getElementById('submitStatus');const button=document.getElementById('submitBtn');if(!consent||!consent.checked){status.textContent='Please tick the consent box before submitting. You can still download your answers without submitting.';return;}const payload={project:"Between the Lines — A Human Perspective Project",submission_id:(window.crypto&&crypto.randomUUID?crypto.randomUUID():'btL-'+Date.now()+'-'+Math.random().toString(36).slice(2)),consent:true,respondent_name:name,perspective_space:who,completed_at:new Date().toISOString(),answered:answers.filter(x=>x&&x.answer&&x.answer.trim()).length,total_questions:questions.length,responses:answers};document.getElementById('responsePayload').value=JSON.stringify(payload);button.disabled=true;button.textContent='Submitting…';status.textContent='Sending your answers to the private project response sheet… Please keep this page open.';document.getElementById('responseForm').submit();}
+window.addEventListener('message',function(event){if(event.source!==document.getElementById('responseFrame').contentWindow)return;const data=event.data||{};if(data.type!=='between-lines-submit')return;const status=document.getElementById('submitStatus');const button=document.getElementById('submitBtn');if(data.status==='success'){status.textContent='Your answers have been submitted. Thank you for contributing.';button.textContent='Submitted ✓';}else{status.textContent=data.message||'Submission failed. Please try again or download your answers.';button.disabled=false;button.textContent='Try submitting again';}});
 function downloadAnswers(){const payload={project:"Between the Lines — A Human Perspective Project",respondent_name:name,perspective_space:who,completed_at:new Date().toISOString(),responses:answers};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='between-the-lines-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.json';a.click();URL.revokeObjectURL(url);}
 function restart(){who="";name="";answers=[];document.getElementById('name').value='';document.querySelectorAll('.choice button').forEach(b=>b.classList.remove('selected'));show('welcome');}
 </script>
