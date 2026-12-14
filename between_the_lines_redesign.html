@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Between the Lines — A Perspective Project</title>
+<style>
+:root{--bg:#08090d;--panel:#111319;--panel2:#171a22;--line:#30313a;--text:#f4f1e9;--muted:#aaa7a1;--accent:#f0b96c;--accent2:#d58a52;--danger:#d58d8d;--glow:rgba(240,185,108,.22)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#302116 0%,#111116 38%,#07080b 100%);color:var(--text);font-family:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;min-height:100vh}body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 8% 18%,rgba(242,159,77,.10),transparent 28%),radial-gradient(circle at 92% 72%,rgba(190,103,49,.08),transparent 30%);z-index:-1}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.shell{width:min(860px,calc(100% - 32px));margin:0 auto;padding:26px 0 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:8px 0 18px;color:var(--muted);font:600 10px "Orbitron",sans-serif;letter-spacing:.13em;text-transform:uppercase}
+.brand{color:var(--accent);font-weight:800}.hero{padding:30px 0;text-align:center}.eyebrow{color:var(--accent);letter-spacing:.2em;text-transform:uppercase;font:700 11px "Orbitron",sans-serif}
+.hero-photo{height:clamp(190px,38vw,330px);border-radius:22px;overflow:hidden;position:relative;margin:22px 0 30px;background-image:linear-gradient(0deg,rgba(5,6,9,.68),rgba(5,6,9,.05)),url("https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1800&q=85");background-position:center 48%;background-size:cover;border:1px solid #51402e;box-shadow:0 22px 70px #0009,0 0 45px var(--glow)}.hero-photo:after{content:"A QUIET PLACE TO BE HONEST";position:absolute;bottom:20px;left:22px;color:#fff0d9;font:700 10px "Orbitron",sans-serif;letter-spacing:.2em;text-shadow:0 2px 12px #000}.hero-photo .lamp-glow{position:absolute;width:230px;height:230px;border-radius:50%;right:8%;top:-85px;background:rgba(255,177,89,.20);filter:blur(45px)}
+h1{font-family:"Orbitron","Space Grotesk",sans-serif;font-weight:800;font-size:clamp(36px,7.5vw,70px);line-height:1.08;letter-spacing:-.055em;margin:18px 0;text-transform:uppercase;text-shadow:0 0 28px rgba(240,185,108,.12)}
+h1 em{color:var(--accent);font-style:normal;font-weight:900}.lead{color:var(--muted);max-width:620px;margin:0 auto;line-height:1.8;font-size:15px}
+.panel{background:linear-gradient(145deg,rgba(23,29,40,.96),rgba(14,18,26,.96));border:1px solid var(--line);border-radius:20px;padding:clamp(22px,5vw,38px);box-shadow:0 24px 80px #0005}
+.center{text-align:center}.step{color:var(--accent);font:700 10px "Orbitron",sans-serif;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
+h2{font:700 clamp(25px,5vw,38px)/1.12 "Space Grotesk",sans-serif;letter-spacing:-.035em;margin:0 0 14px}p{line-height:1.75;color:var(--muted)}
+.btn{border:1px solid #8c633e;background:linear-gradient(120deg,#f1c27e,#c98148);color:#17100a;padding:13px 20px;border-radius:10px;font-weight:700;letter-spacing:.02em;box-shadow:0 5px 24px rgba(222,145,73,.15)}
+.btn.secondary{background:transparent;color:var(--text);border-color:var(--line)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:25px}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
+.choice button{padding:22px 14px;background:#10151e;border:1px solid var(--line);border-radius:14px;color:var(--text);font-size:17px}
+.choice button:hover,.choice button.selected{border-color:var(--accent);background:#25251f}
+.field{display:block;text-align:left;margin:18px 0}.field span{display:block;color:var(--muted);font-size:12px;margin-bottom:8px;letter-spacing:.08em;text-transform:uppercase}
+input,textarea{width:100%;background:#0a0e15;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:14px;outline:none}
+input:focus,textarea:focus{border-color:var(--accent)}textarea{min-height:120px;resize:vertical;line-height:1.6}
+.bubble{background:#0b1018;border:1px solid #252e3c;border-radius:16px;padding:22px;margin:22px 0;text-align:left;line-height:1.85;color:#e4e5e8}
+.bubble .from{display:block;color:var(--accent);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
+.profile{display:flex;align-items:center;gap:13px;margin-bottom:24px}.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#252b37;color:var(--accent);font:20px Georgia,serif;border:1px solid #44404a}
+.profile strong{display:block}.profile small{color:var(--muted)}
+.progressline{height:4px;background:#252d39;border-radius:5px;overflow:hidden;margin:15px 0 25px}.progressline div{height:100%;background:var(--accent);width:0;transition:width .2s}
+.qmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:14px}
+.qtext{font:700 clamp(22px,4.5vw,31px)/1.3 "Space Grotesk",sans-serif;letter-spacing:-.025em;margin:12px 0 20px}
+.hint{font-size:13px;color:var(--muted);margin-top:0}
+textarea.answer{min-height:155px}
+.notice{font-size:12px;color:#aeb5c0;border-top:1px solid var(--line);padding-top:16px;margin-top:25px}
+.hidden{display:none!important}.footer{text-align:center;color:#77716a;font:600 9px "Orbitron",sans-serif;margin-top:28px;letter-spacing:.14em}.mood-toggle{border:1px solid #55412d;border-radius:999px;background:#15120f;color:#f4d4a7;padding:9px 12px;font:700 9px "Orbitron",sans-serif;letter-spacing:.06em;white-space:nowrap}.mood-toggle:hover{box-shadow:0 0 18px var(--glow)}[data-emoji]:before{content:attr(data-emoji) " "}.emoji-off [data-emoji]:before{content:""}.panel{box-shadow:0 25px 90px #0008,0 0 36px rgba(220,142,73,.055)}.bubble{background:linear-gradient(145deg,#14120f,#0d0e12);border-color:#463728}.profile .avatar{background:linear-gradient(145deg,#35291d,#15151a);border-color:#785b3c;color:#ffd49a}
+@media(max-width:560px){.shell{width:min(100% - 22px,860px);padding-top:14px}.hero{padding-top:42px}.choice{grid-template-columns:1fr}.top{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="top"><span class="brand" data-emoji="✦">A HUMAN PERSPECTIVE PROJECT</span><span>VOL. 01 · OPEN CONVERSATIONS</span><button class="mood-toggle" id="moodToggle" onclick="toggleMood()">✦ EMOJIS ON</button></div>
+  <section id="welcome" class="hero">
+    <div class="eyebrow" data-emoji="✧">An invitation to understand</div>
+    <div class="hero-photo" role="img" aria-label="A quiet, warmly lit writing space"><span class="lamp-glow"></span></div>
+    <h1>Between<br><em>the Lines.</em></h1>
+    <p class="lead">A quiet space for honest thoughts about growing up, relationships, identity, friendship, family and the world we share. No perfect answers. Just your perspective.</p>
+    <div class="actions"><button class="btn" onclick="show('identity')">Enter the conversation</button></div>
+  </section>
+
+  <section id="identity" class="panel hidden">
+    <div class="step">01 / A little introduction</div><h2>First, how should we address you?</h2>
+    <p>This helps make the conversation feel less like a questionnaire and more like a real exchange. You can use a first name, nickname or alias.</p>
+    <label class="field"><span>Your name or nickname</span><input id="name" maxlength="40" placeholder="What should we call you?"></label>
+    <div class="field"><span>Choose the perspective space</span></div>
+    <div class="choice"><button id="male" onclick="choose('Male')">♂ &nbsp; Male perspective</button><button id="female" onclick="choose('Female')">♀ &nbsp; Female perspective</button></div>
+    <p class="hint">This choice only changes a few perspective-specific questions. It does not define your identity. If neither option fits, you can use the neutral option below.</p>
+    <div class="center"><button class="btn secondary" onclick="choose('Another identity / prefer not to say')">Another identity / prefer not to say</button></div>
+    <div class="actions"><button class="btn" onclick="beginIntro()">Continue</button></div>
+  </section>
+
+  <section id="intro" class="panel hidden">
+    <div class="profile"><div class="avatar" id="introAvatar">?</div><div><strong id="introName">Guest</strong><small id="introType">Perspective space</small></div></div>
+    <div class="step" id="introStep">02 / Before we begin</div>
+    <h2 id="introTitle">A note from the writer</h2>
+    <div class="bubble"><span class="from">Divakar · The person asking</span><div id="introText"></div></div>
+    <p class="hint">Take your time. You can leave any question blank, skip anything, or stop whenever you want.</p>
+    <div class="actions"><button class="btn" onclick="nextIntro()">I've read this — continue</button></div>
+  </section>
+
+  <section id="questions" class="panel hidden">
+    <div class="profile"><div class="avatar" id="qAvatar">?</div><div><strong id="qName">Guest</strong><small id="qType">Perspective space</small></div></div>
+    <div class="qmeta"><span id="category">GROWING UP</span><span id="counter">01 / 60</span></div>
+    <div class="progressline"><div id="bar"></div></div>
+    <div class="qtext" id="question"></div>
+    <p class="hint" id="promptHint">There is no correct answer. Write what feels true to you.</p>
+    <textarea id="answer" class="answer" placeholder="Take your time. Write in your own words..."></textarea>
+    <div class="actions" style="justify-content:space-between">
+      <button class="btn secondary" onclick="skipQuestion()">Skip</button>
+      <button class="btn" id="nextBtn" onclick="saveNext()">Save & continue</button>
+    </div>
+    <div class="notice">Your answers stay in this browser during this session. This page does not send them to Divakar or any server. At the end, you can download your responses and choose whether to share them.</div>
+  </section>
+
+  <section id="finish" class="panel hidden center">
+    <div class="step">Conversation complete</div><h2>Thank you for sharing a piece of your perspective.</h2>
+    <p>Your answers don't represent everyone who shares your gender or age. They're yours — and that's what makes them valuable. Thank you for trusting this little project with your thoughts.</p>
+    <div class="actions"><button class="btn" onclick="downloadAnswers()">Download my answers</button><button class="btn secondary" onclick="restart()">Close / start again</button></div>
+    <p class="notice">If you choose to share your downloaded file with Divakar, only share what you are comfortable sharing. You may remove any answer first by editing the downloaded file or simply choose not to send it.</p>
+  </section>
+  <div class="footer" data-emoji="✦">BETWEEN THE LINES · LISTEN BEFORE YOU ASSUME</div>
+</div>
+<script>
+const intros=[
+{title:"Why this exists",text:"Hey. I'm Divakar — a writer and filmmaker. I make up characters, build stories and try to understand why people do what they do. But imagination has limits. I don't want to write people using stereotypes or assumptions. I want to listen to real perspectives, including ones that challenge my own."},
+{title:"What I'm hoping to understand",text:"These questions move through childhood, teenage years, attraction, relationships, heartbreak, friendship, family, ambition, safety, society and the future. Some are playful; some go a little deeper. I'm interested in how you see things — not in getting a particular answer. There is no test and no hidden 'right' response."},
+{title:"A note about being a stranger",text:"You may not know me personally, and that's completely fair. I'm a stranger asking questions, so please keep your boundaries. You don't need to share private experiences, contact details, names of other people or anything that could identify someone. General opinions and imagined situations are just as useful."},
+{title:"How to answer",text:"Answer in your own style: a sentence, a paragraph, a story, a disagreement, even 'I don't know'. Skip anything. You can pause or leave at any point. Please don't feel pressured to explain or justify a personal choice. This is meant to be a comfortable conversation, not an interrogation."},
+{title:"One last thing",text:"I'm asking because believable characters are built from listening. Your answers will help me notice details I might otherwise miss. I won't treat your perspective as the perspective of every man, woman or person. If you're comfortable, let's begin. And thank you for giving this your time."}
+];
+const common=[
+["Growing up","When you look back at yourself at 10, 12 or 15, what did you think adulthood would feel like — and which part of that picture turned out to be completely wrong?"],
+["Growing up","What did the adults around you teach you about how a 'good girl' or a 'good boy' should behave? Which of those lessons do you still carry, and which have you quietly rejected?"],
+["Growing up","Was there an age when you started becoming more aware of how other people looked at you? What changed in the way you dressed, spoke or moved through the world?"],
+["Growing up","What did you need most as a teenager — confidence, freedom, reassurance, privacy, friendship or something else — that you struggled to ask for?"],
+["Growing up","Which childhood belief about friendship, love or family did life eventually complicate for you?"],
+["Growing up","When you made a mistake as a child or teenager, did you feel safe admitting it? What did the reactions around you teach you about honesty?"],
+["Growing up","What is one small memory from school or home that still influences how you treat people today?"],
+["Identity & self-image","When do you feel most like yourself — when you're alone, with close friends, with family, online, or somewhere else? What makes that space different?"],
+["Identity & self-image","How much of the person people see is genuinely you, and how much is a version you've learned to present to avoid judgement?"],
+["Identity & self-image","What is something people often assume about you from your appearance, voice or behaviour that they get completely wrong?"],
+["Identity & self-image","Do you feel more pressure to be liked, respected, successful, attractive, agreeable or independent? Has that pressure changed with age?"],
+["Identity & self-image","What part of yourself are you still learning to accept, rather than trying to fix?"],
+["Identity & self-image","If nobody could judge your choices for one year, what would you change first about the way you live?"],
+["Friendship & trust","What makes someone feel emotionally safe to be around? Is it how they listen, how they behave when angry, how they keep promises, or something else?"],
+["Friendship & trust","Have you ever felt lonely while surrounded by friends? What do you think was missing from those connections?"],
+["Friendship & trust","How do you decide whether a new person deserves your trust? What earns it, and what breaks it?"],
+["Friendship & trust","What is the difference between a friend who is fun to be around and a friend you could call on your worst day?"],
+["Friendship & trust","How do you feel about friendships between people who might be attracted to each other? What boundaries make those friendships comfortable and respectful?"],
+["Friendship & trust","When a friend changes — becomes distant, ambitious, quiet or more confident — do you try to understand them or do you sometimes feel left behind?"],
+["Friendship & trust","What do you wish people of your own gender understood better about being friends with someone like you?"],
+["Men, women & first impressions","When a man or boy you don't know approaches you respectfully, what helps you decide whether the interaction feels comfortable, neutral or uncomfortable?"],
+["Men, women & first impressions","What assumptions do you notice people making about men or boys? Which feel unfair, and which do you think come from real social experiences?"],
+["Men, women & first impressions","What qualities make you respect a man beyond confidence, appearance, money or social status?"],
+["Men, women & first impressions","What behaviour from men makes you feel heard and respected? What behaviour makes you immediately want distance?"],
+["Men, women & first impressions","What do you think men often misunderstand about women's everyday experiences — or women misunderstand about men's?"],
+["Men, women & first impressions","How much should a person's first impression matter? What could make you revise a judgement after getting to know them?"],
+["Men, women & first impressions","If a stranger wanted to become your friend, what would be a natural, respectful way for them to start that conversation?"],
+["Men, women & first impressions","What do you think people of your own gender sometimes misunderstand about the opposite gender?"],
+["Love & relationships","What does a healthy relationship look like on an ordinary Tuesday, when there is no grand gesture, celebration or romantic moment?"],
+["Love & relationships","How do you personally recognise the difference between attraction, attachment, comfort and love?"],
+["Love & relationships","What matters more over time: being understood without explaining, or being with someone willing to listen and learn when you do explain?"],
+["Love & relationships","When two people disagree, what makes the disagreement feel safe rather than threatening?"],
+["Love & relationships","What boundaries should remain intact even when two people are deeply in love?"],
+["Love & relationships","Can two people care about each other and still be wrong for each other? What might make that true?"],
+["Love & relationships","What is a relationship expectation you think movies, social media or popular culture have made unrealistic?"],
+["Love & relationships","How important are emotional maturity and accountability compared with romance and chemistry?"],
+["Love & relationships","What would make you feel that a partner sees you as a whole person, rather than as a role they want you to play?"],
+["Heartbreak & healing","If a relationship ended, what do you imagine would be hardest to grieve: the person, the routine, the memories, the trust, or the future you pictured? Why?"],
+["Heartbreak & healing","What does respectful distance after a breakup look like to you? Is friendship possible, or does it depend on how things ended?"],
+["Heartbreak & healing","What helps someone heal in a real way, rather than simply appear to have moved on?"],
+["Heartbreak & healing","Do you think closure has to come from the other person, or can someone create it for themselves? What might that process look like?"],
+["Heartbreak & healing","What should someone never do to an ex, even when they feel hurt, angry or rejected?"],
+["Heartbreak & healing","Can a person remember a relationship fondly and still know that ending it was the right decision?"],
+["Goals & adulthood","At this stage of life, what does independence mean to you in practical terms — money, choices, privacy, mobility, confidence or something else?"],
+["Goals & adulthood","What are you working towards that people around you may not fully understand or take seriously?"],
+["Goals & adulthood","If your life looked almost the same five years from now, what would make you feel proud — and what would worry you?"],
+["Goals & adulthood","Which feels hardest to balance right now: ambition, family expectations, friendships, health, love, or simply having time to yourself?"],
+["Goals & adulthood","Do you feel satisfied with the life you're living today? What is genuinely good, and what do you wish were different?"],
+["Goals & adulthood","What does financial security mean to you, and how much freedom do you think it gives a person?"],
+["Goals & adulthood","If failure and judgement were temporarily removed from the equation, what would you try?"],
+["Family, parenting & society","What did your family do well while raising you that you would want to carry into your own future family?"],
+["Family, parenting & society","What would you deliberately do differently if you became a parent? How would you help a child feel safe enough to tell you the truth?"],
+["Family, parenting & society","Would you raise a son and a daughter differently? Which values should be the same for both, and why?"],
+["Family, parenting & society","What should parents teach children about consent, boundaries, respect and emotional expression before they become teenagers?"],
+["Family, parenting & society","What is one social expectation in India that you wish people would question instead of following automatically?"],
+["Family, parenting & society","What would make public spaces, schools, workplaces and online spaces feel more welcoming and safer for people around you?"],
+["Family, parenting & society","What do you think your generation is doing better than the previous one — and what might it be making worse?"],
+["Family, parenting & society","If you could change one everyday thing about the world around you, not a huge political idea but something people experience daily, what would it be?"],
+["Closing reflection","What is one question you wish people asked you more often, but almost nobody does?"],
+["Closing reflection","What is something about your perspective that you hope I don't simplify or misunderstand when I write characters inspired by conversations like this?"]
+];
+const maleSpecific=[
+["Your perspective","When you think about girls and women you know, what do you think they wish boys understood without having to explain it repeatedly?"],
+["Your perspective","What makes it difficult for boys or men to speak honestly about fear, rejection, loneliness or insecurity?"],
+["Your perspective","Have you ever felt pressure to act tougher, more confident or less emotional than you really felt? Where did that pressure come from?"],
+["Your perspective","What do you think a respectful man should do when he realises his words or behaviour made someone uncomfortable?"],
+["Your perspective","What do you wish women understood about the expectations or pressures boys face — without using those pressures to excuse harmful behaviour?"]
+];
+const femaleSpecific=[
+["Your perspective","When you think about boys and men you know, what do you think they wish girls understood without having to explain it repeatedly?"],
+["Your perspective","What helps you distinguish a man who is genuinely kind from someone who is only being charming because he wants something?"],
+["Your perspective","Do you feel that boys and men are given enough space to express sadness, fear or uncertainty? How does that affect the way you see them?"],
+["Your perspective","What would make it easier for you to be direct with a man when you disagree, set a boundary or say no?"],
+["Your perspective","What do you wish men understood about the small calculations or precautions women may make in everyday public life?"]
+];
+let who="", name="", introIndex=0, index=0, answers=[], emojiMode=true;
+function toggleMood(){emojiMode=!emojiMode;document.body.classList.toggle("emoji-off",!emojiMode);document.getElementById("moodToggle").textContent=emojiMode?"✦ EMOJIS ON":"EMOJIS OFF";}
+let questions=[];
+function show(id){document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+function choose(v){who=v;document.querySelectorAll('.choice button').forEach(b=>b.classList.remove('selected'));if(v==='Male')document.getElementById('male').classList.add('selected');if(v==='Female')document.getElementById('female').classList.add('selected');}
+function beginIntro(){name=document.getElementById('name').value.trim();if(!name){alert('Please enter a name or nickname first.');return;}if(!who){alert('Please choose a perspective space first.');return;}introIndex=0;document.getElementById('introName').textContent=name;document.getElementById('introType').textContent=who+' perspective';document.getElementById('introAvatar').textContent=name.charAt(0).toUpperCase();renderIntro();show('intro');}
+function renderIntro(){let m=intros[introIndex];document.getElementById('introStep').textContent='02 / Note '+(introIndex+1)+' of '+intros.length;document.getElementById('introTitle').textContent=m.title;document.getElementById('introText').textContent=m.text;}
+function nextIntro(){introIndex++;if(introIndex<intros.length){renderIntro();}else{questions=[...common];if(who==='Male')questions.splice(27,0,...maleSpecific);else if(who==='Female')questions.splice(27,0,...femaleSpecific);else questions.splice(27,0,["Your perspective","What do you wish people understood about the expectations placed on people of your identity, and how those expectations shape your relationships?"]);index=0;answers=[];document.getElementById('qName').textContent=name;document.getElementById('qType').textContent=who+' perspective';document.getElementById('qAvatar').textContent=name.charAt(0).toUpperCase();show('questions');renderQuestion();}}
+function renderQuestion(){let q=questions[index];document.getElementById('category').textContent=q[0];document.getElementById('counter').textContent=String(index+1).padStart(2,'0')+' / '+questions.length;document.getElementById('question').textContent=q[1];document.getElementById('answer').value=answers[index]?.answer||'';document.getElementById('bar').style.width=((index)/questions.length*100)+'%';document.getElementById('nextBtn').textContent=index===questions.length-1?'Finish conversation':'Save & continue';}
+function saveNext(){answers[index]={category:questions[index][0],question:questions[index][1],answer:document.getElementById('answer').value.trim()};if(index<questions.length-1){index++;renderQuestion();}else{show('finish');}}
+function skipQuestion(){answers[index]={category:questions[index][0],question:questions[index][1],answer:''};if(index<questions.length-1){index++;renderQuestion();}else{show('finish');}}
+function downloadAnswers(){const payload={project:"Between the Lines — A Human Perspective Project",respondent_name:name,perspective_space:who,completed_at:new Date().toISOString(),responses:answers};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='between-the-lines-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.json';a.click();URL.revokeObjectURL(url);}
+function restart(){who="";name="";answers=[];document.getElementById('name').value='';document.querySelectorAll('.choice button').forEach(b=>b.classList.remove('selected'));show('welcome');}
+</script>
+</body></html>
