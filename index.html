@@ -3,11 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08090d">
+<meta name="theme-color" content="#09060a">
+<meta name="description" content="Between the Lines — A Human Perspective Project. An open invitation to listen, reflect and understand people beyond assumptions.">
+<meta property="og:title" content="Between the Lines — A Human Perspective Project">
+<meta property="og:description" content="A quiet space for honest perspectives. Listen before you assume.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<title>Between the Lines — A Perspective Project</title>
+<title>Between the Lines — A Human Perspective Project</title>
 <style>
 :root{--bg:#08090d;--panel:#111319;--panel2:#171a22;--line:#30313a;--text:#f4f1e9;--muted:#aaa7a1;--accent:#f0b96c;--accent2:#d58a52;--danger:#d58d8d;--glow:rgba(240,185,108,.22)}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#302116 0%,#111116 38%,#07080b 100%);color:var(--text);font-family:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;min-height:100vh}body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 8% 18%,rgba(242,159,77,.10),transparent 28%),radial-gradient(circle at 92% 72%,rgba(190,103,49,.08),transparent 30%);z-index:-1}
@@ -42,15 +45,44 @@ textarea.answer{min-height:155px}
 .notice{font-size:12px;color:#aeb5c0;border-top:1px solid var(--line);padding-top:16px;margin-top:25px}
 .hidden{display:none!important}.footer{text-align:center;color:#77716a;font:600 9px "Orbitron",sans-serif;margin-top:28px;letter-spacing:.14em}.mood-toggle{border:1px solid #55412d;border-radius:999px;background:#15120f;color:#f4d4a7;padding:9px 12px;font:700 9px "Orbitron",sans-serif;letter-spacing:.06em;white-space:nowrap}.mood-toggle:hover{box-shadow:0 0 18px var(--glow)}[data-emoji]:before{content:attr(data-emoji) " "}.emoji-off [data-emoji]:before{content:""}.panel{box-shadow:0 25px 90px #0008,0 0 36px rgba(220,142,73,.055)}.bubble{background:linear-gradient(145deg,#14120f,#0d0e12);border-color:#463728}.profile .avatar{background:linear-gradient(145deg,#35291d,#15151a);border-color:#785b3c;color:#ffd49a}
 @media(max-width:560px){.shell{width:min(100% - 22px,860px);padding-top:14px}.hero{padding-top:42px}.choice{grid-template-columns:1fr}.top{font-size:10px}}
+
+/* Cinematic crimson atmosphere */
+:root{--accent:#ff365d;--accent2:#a70f35;--line:#49202f;--glow:rgba(255,30,76,.28)}
+body{background:#09060a;position:relative;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;inset:-25%;pointer-events:none;z-index:0;will-change:transform,opacity}
+body:before{background:radial-gradient(ellipse at 18% 28%,rgba(255,0,62,.2),transparent 29%),radial-gradient(ellipse at 82% 68%,rgba(180,0,54,.2),transparent 31%);filter:blur(34px);animation:crimsonDrift 17s ease-in-out infinite alternate}
+body:after{background:linear-gradient(112deg,transparent 35%,rgba(255,25,73,.08) 48%,transparent 58%);mix-blend-mode:screen;animation:lightSweep 13s ease-in-out infinite alternate}
+.shell{position:relative;z-index:1}
+@keyframes crimsonDrift{0%{transform:translate3d(-3%,1%,0) scale(.96);opacity:.7}100%{transform:translate3d(3%,-2%,0) scale(1.08);opacity:1}}
+@keyframes lightSweep{0%{transform:translateX(-8%) rotate(-3deg);opacity:.35}100%{transform:translateX(8%) rotate(3deg);opacity:.9}}
+.hero-photo{border-color:#72243b;box-shadow:0 25px 80px #000b,0 0 55px rgba(255,24,74,.22)}
+.hero-photo:before{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 38%,rgba(255,20,65,.28) 49%,transparent 59%);animation:photoBeam 8s ease-in-out infinite alternate;mix-blend-mode:screen}
+@keyframes photoBeam{from{transform:translateX(-18%) rotate(-5deg)}to{transform:translateX(18%) rotate(5deg)}}
+.hero-photo .lamp-glow{background:rgba(255,35,82,.28);animation:glowPulse 5s ease-in-out infinite alternate}
+@keyframes glowPulse{from{opacity:.45;transform:scale(.85)}to{opacity:1;transform:scale(1.18)}}
+.panel{background:linear-gradient(145deg,rgba(28,17,25,.94),rgba(13,10,16,.96));backdrop-filter:blur(18px);border-color:rgba(255,68,104,.23);animation:panelEnter .45s ease both}
+@keyframes panelEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.btn{background:linear-gradient(120deg,#ff5877,#c20e3e);border-color:#ff5a78;color:#fff7f8;box-shadow:0 7px 28px rgba(225,12,63,.25);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(255,25,75,.35)}
+.btn.secondary{border-color:#5b2b3b}.btn.secondary:hover{border-color:#ff5877;background:rgba(255,40,83,.08)}
+.choice button:hover,.choice button.selected{border-color:#ff5877;background:rgba(255,38,84,.12);box-shadow:0 0 25px rgba(255,38,84,.12)}
+input:focus,textarea:focus{border-color:#ff5877;box-shadow:0 0 0 3px rgba(255,48,88,.10)}
+.progressline div{background:linear-gradient(90deg,#a90b37,#ff5578,#ff9bad);box-shadow:0 0 14px rgba(255,48,90,.55);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.bubble{background:linear-gradient(145deg,#1d1018,#100b12);border-color:#61283c}
+.profile .avatar{background:linear-gradient(145deg,#471327,#151018);border-color:#a23a57;color:#ffb5c4}
+.brand,.eyebrow{color:#ff7890;text-shadow:0 0 18px rgba(255,35,83,.35)}
+h1 em{color:#ff456b;text-shadow:0 0 28px rgba(255,35,82,.28)}
+.mood-toggle{border-color:#783047;background:#170b12;color:#ff9caf}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 <div class="shell">
-  <div class="top"><span class="brand" data-emoji="✦">A HUMAN PERSPECTIVE PROJECT</span><span>VOL. 01 · OPEN CONVERSATIONS</span><button class="mood-toggle" id="moodToggle" onclick="toggleMood()">✦ EMOJIS ON</button></div>
+  <div class="top"><span class="brand" data-emoji="✦">BETWEEN THE LINES</span><span>A HUMAN PERSPECTIVE PROJECT · VOL. 01</span><button class="mood-toggle" id="moodToggle" onclick="toggleMood()">✦ EMOJIS ON</button></div>
   <section id="welcome" class="hero">
-    <div class="eyebrow" data-emoji="✧">An invitation to understand</div>
+    <div class="eyebrow" data-emoji="✧">A HUMAN PERSPECTIVE PROJECT · AN INVITATION TO UNDERSTAND</div>
     <div class="hero-photo" role="img" aria-label="A quiet, warmly lit writing space"><span class="lamp-glow"></span></div>
-    <h1>Between<br><em>the Lines.</em></h1>
+    <h1>Between<br><em>the Lines.</em></h1><div style="font:600 11px Orbitron,sans-serif;letter-spacing:.24em;color:#ff9caf;margin:-4px 0 18px;text-transform:uppercase">A Human Perspective Project</div>
     <p class="lead">A quiet space for honest thoughts about growing up, relationships, identity, friendship, family and the world we share. No perfect answers. Just your perspective.</p>
     <div class="actions"><button class="btn" onclick="show('identity')">Enter the conversation</button></div>
   </section>
