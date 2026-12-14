@@ -248,18 +248,48 @@ const common=[
 ["Closing reflection","What is something about your perspective that you hope I don't simplify or misunderstand when I write characters inspired by conversations like this?"]
 ];
 const maleSpecific=[
-["Your perspective","When you think about girls and women you know, what do you think they wish boys understood without having to explain it repeatedly?"],
-["Your perspective","What makes it difficult for boys or men to speak honestly about fear, rejection, loneliness or insecurity?"],
-["Your perspective","Have you ever felt pressure to act tougher, more confident or less emotional than you really felt? Where did that pressure come from?"],
-["Your perspective","What do you think a respectful man should do when he realises his words or behaviour made someone uncomfortable?"],
-["Your perspective","What do you wish women understood about the expectations or pressures boys face — without using those pressures to excuse harmful behaviour?"]
+["Boys' perspective on girls & women","What do you wish girls and women understood about boys and men that is often overlooked?"],
+["Boys' perspective on girls & women","What do you think girls may experience in daily life that boys do not always notice or understand?"],
+["Boys' perspective on girls & women","What makes you feel respected and comfortable when talking with a girl for the first time? What makes you uncomfortable?"],
+["Boys' perspective on girls & women","What do you think makes girls feel safe, heard and respected in friendships or relationships? How can boys contribute to that?"],
+["Boys' perspective on girls & women","What assumptions about girls do you think boys should question instead of repeating?"],
+["Boys' perspective on girls & women","How should a boy respond if a girl is not interested in him, so that her choice is respected and his own feelings are handled maturely?"],
+["Boys' perspective on girls & women","What do you think girls are unfairly judged for in your community, online or at school?"],
+["Boys' perspective on family & parents","What do you think parents should teach sons about respect, consent, emotional expression and responsibility toward girls?"],
+["Boys' perspective on family & parents","Do you think parents give boys and girls equal freedom, trust and responsibility? What have you observed?"],
+["Boys' perspective on family & parents","What is something you wish your parents or guardians understood about the pressures boys face while growing up?"],
+["Boys' perspective on society & the world","What is one change you would like to see in how society treats girls and women?"],
+["Boys' perspective on society & the world","What responsibility do boys and men have in challenging harassment, unfair treatment or harmful jokes when they see them?"],
+["Boys' perspective on society & the world","How do films, social media, friends and cultural expectations shape the way boys see girls? Which influences are helpful or harmful?"],
+["Boys' perspective on society & the world","What does equality between girls and boys mean in everyday life, beyond simply saying everyone is equal?"],
+["Boys' perspective on themselves","What makes it difficult for boys or men to speak honestly about fear, rejection, loneliness or insecurity?"],
+["Boys' perspective on themselves","Have you ever felt pressure to act tougher, more confident or less emotional than you really felt? Where did that pressure come from?"],
+["Boys' perspective on themselves","What do you wish girls understood about the expectations or pressures boys face, without using those pressures to excuse harmful behaviour?"],
+["Boys' perspective on themselves","What should a boy do when he realises his words or behaviour have made someone uncomfortable?"],
+["Boys' perspective on relationships","How can a boy show interest in a girl while making it easy for her to say no without pressure?"],
+["Boys' perspective on relationships","What is the difference between caring for a girl as a person and feeling that she owes you attention or affection?"]
 ];
 const femaleSpecific=[
-["Your perspective","When you think about boys and men you know, what do you think they wish girls understood without having to explain it repeatedly?"],
-["Your perspective","What helps you distinguish a man who is genuinely kind from someone who is only being charming because he wants something?"],
-["Your perspective","Do you feel that boys and men are given enough space to express sadness, fear or uncertainty? How does that affect the way you see them?"],
-["Your perspective","What would make it easier for you to be direct with a man when you disagree, set a boundary or say no?"],
-["Your perspective","What do you wish men understood about the small calculations or precautions women may make in everyday public life?"]
+["Girls' perspective on boys & men","What do you wish boys and men understood about girls and women that is often overlooked?"],
+["Girls' perspective on boys & men","What pressures do you think boys experience that girls may not always notice or understand?"],
+["Girls' perspective on boys & men","What behaviour helps you feel respected and comfortable when a boy approaches you or starts a conversation? What crosses a boundary?"],
+["Girls' perspective on boys & men","What do you think boys need in order to feel safe expressing sadness, fear, uncertainty or vulnerability?"],
+["Girls' perspective on boys & men","What assumptions about boys do you think girls should question instead of repeating?"],
+["Girls' perspective on boys & men","How can a girl communicate that she is not interested while being clear and safe? What should boys understand about that response?"],
+["Girls' perspective on boys & men","What qualities make you trust a boy as a friend, beyond charm, appearance or popularity?"],
+["Girls' perspective on family & parents","What do you think parents should teach daughters and sons equally about respect, consent, emotional expression and responsibility?"],
+["Girls' perspective on family & parents","Do you think parents give boys and girls equal freedom, trust and responsibility? What have you observed?"],
+["Girls' perspective on family & parents","What is something you wish your parents or guardians understood about the pressures girls face while growing up?"],
+["Girls' perspective on society & the world","What is one change you would like to see in how society treats boys and men?"],
+["Girls' perspective on society & the world","What responsibility do girls and women have, if any, in challenging harmful stereotypes or unfair treatment of boys and men?"],
+["Girls' perspective on society & the world","How do films, social media, friends and cultural expectations shape the way girls see boys? Which influences are helpful or harmful?"],
+["Girls' perspective on society & the world","What does equality between girls and boys mean in everyday life, beyond simply saying everyone is equal?"],
+["Girls' perspective on themselves","What helps you distinguish a boy who is genuinely kind from someone who is only being charming because he wants something?"],
+["Girls' perspective on themselves","Do you feel that boys and men are given enough space to express sadness, fear or uncertainty? How does that affect the way you see them?"],
+["Girls' perspective on themselves","What would make it easier for you to be direct with a boy when you disagree, set a boundary or say no?"],
+["Girls' perspective on themselves","What do you wish boys understood about the small calculations or precautions girls may make in everyday public life?"],
+["Girls' perspective on relationships","How can a girl show interest in a boy while respecting his feelings and making room for an honest answer?"],
+["Girls' perspective on relationships","What is the difference between caring for a boy as a person and feeling responsible for managing all his emotions?"]
 ];
 let who="", name="", introIndex=0, index=0, answers=[], emojiMode=true;
 function toggleMood(){emojiMode=!emojiMode;document.body.classList.toggle("emoji-off",!emojiMode);document.getElementById("moodToggle").textContent=emojiMode?"✦ EMOJIS ON":"EMOJIS OFF";}
